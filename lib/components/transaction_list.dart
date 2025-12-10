@@ -15,7 +15,7 @@ class TransactionList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      key: ValueKey('widgettl'),
+      key: UniqueKey(),
       child: transactions.isEmpty
           ? LayoutBuilder(
               builder: (ctx, constraints) {

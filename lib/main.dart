@@ -9,7 +9,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-void main() => runApp(ExpensesApp(key: ValueKey('expensesapp')));
+void main() => runApp(ExpensesApp(key: UniqueKey()));
 
 class ExpensesApp extends StatelessWidget {
   ExpensesApp({super.key});
@@ -60,20 +60,17 @@ class MyHomePage extends StatefulWidget {
 }
 
 class MyHomePageState extends State<MyHomePage> {
-  List<Transaction>? _transactions;
-  bool? _showChart;
+  final List<Transaction> _transactions = [];
+  bool _showChart = false;
 
   @override
   void initState() {
     super.initState();
-    _transactions = [];
-    _showChart = false;
-    // Hides the bottom navigation bar and the status bar
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
   }
 
   List<Transaction> get _recentTransactions {
-    return _transactions!.where((tr) {
+    return _transactions.where((tr) {
       return tr.date.isAfter(DateTime.now().subtract(Duration(days: 7)));
     }).toList();
   }
@@ -87,7 +84,7 @@ class MyHomePageState extends State<MyHomePage> {
     );
 
     setState(() {
-      _transactions!.add(newTransaction);
+      _transactions.add(newTransaction);
     });
 
     Navigator.of(context).pop();
@@ -95,7 +92,7 @@ class MyHomePageState extends State<MyHomePage> {
 
   void _deleteTransaction(String id) {
     setState(() {
-      _transactions!.removeWhere((tr) {
+      _transactions.removeWhere((tr) {
         return tr.id == id;
       });
     });
@@ -106,7 +103,7 @@ class MyHomePageState extends State<MyHomePage> {
       context: context,
       builder: (_) {
         return TransactionForm(
-          key: ValueKey('tfw'),
+          key: ValueKey('form'),
           addTransaction: _addTransaction,
         );
       },
@@ -131,9 +128,9 @@ class MyHomePageState extends State<MyHomePage> {
 
     final actions = [
       if (isLandscape)
-        _getIconButton(_showChart! ? iconList : chartList, () {
+        _getIconButton(_showChart ? iconList : chartList, () {
           setState(() {
-            _showChart = !_showChart!;
+            _showChart = !_showChart;
           });
         }),
       _getIconButton(
@@ -151,24 +148,24 @@ class MyHomePageState extends State<MyHomePage> {
 
     final bodyPage = SafeArea(
       child: SingleChildScrollView(
-        key: ValueKey('scsv'),
+        key: UniqueKey(),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (_showChart! || !isLandscape)
+            if (_showChart || !isLandscape)
               SizedBox(
                 height: availableHeight * (isLandscape ? 0.8 : 0.3),
                 child: Chart(
-                  key: ValueKey('chart'),
+                  key: UniqueKey(),
                   recentTransaction: _recentTransactions,
                 ),
               ),
-            if (!_showChart! || !isLandscape)
+            if (!_showChart || !isLandscape)
               SizedBox(
                 height: availableHeight * (isLandscape ? 1 : 0.7),
                 child: TransactionList(
-                  key: ValueKey('transactionlist'),
-                  transactions: _transactions!,
+                  key: UniqueKey(),
+                  transactions: _transactions,
                   onRemove: _deleteTransaction,
                 ),
               ),

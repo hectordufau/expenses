@@ -52,7 +52,7 @@ class TransactionFormState extends State<TransactionForm> {
                 controller: valueController,
               ),
               AdaptativeDatepicker(
-                key: ValueKey('adp'),
+                key: UniqueKey(),
                 selectedDate: _selectedDate,
                 onDateChanged: (newDate) {
                   setState(() {
@@ -64,7 +64,7 @@ class TransactionFormState extends State<TransactionForm> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   AdaptativeButton(
-                    key: ValueKey('btn'),
+                    key: UniqueKey(),
                     label: 'Nova Transação',
                     onPressed: _submitForm,
                   ),
